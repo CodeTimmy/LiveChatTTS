@@ -11,7 +11,7 @@ streams = []
 
 with cc.Hub() as hub:
 
-    with open("data.txt", "r", encoding="utf-8") as f:
+    with open("channels.txt", "r", encoding="utf-8") as f:
         lines = f.read().splitlines()
     for p in lines:
         if not p.startswith("#"):
