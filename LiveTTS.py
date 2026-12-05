@@ -1,7 +1,7 @@
 import time
 import clypso_chat
 from gtts import gTTS
-from playsound import playsound
+from pygame import mixer
 import os
 
 streams = []
@@ -19,13 +19,17 @@ with clypso_chat.Hub() as hub:
             streams.append(hub.join(p))
     print("Read channels.txt:")
     print(streams, "\n")
-
+    
     print("Starting Loop\n")
+    mixer.init()
     while True:
-        time.sleep(5)
+        time.sleep(3)
         for s in streams:
             for author, text, ts in hub.drain(s):
                 print(f"{author} says {text}")
                 gTTS(text=f"{author} says {text}", lang="en").save("generated.mp3")
-                playsound("generated.mp3")
+                mixer.music.load("generated.mp3")
+                mixer.music.play()
+                while mixer.music.get_busy():
+                    time.sleep(0.5)
                 os.remove("generated.mp3")
