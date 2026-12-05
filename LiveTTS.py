@@ -32,5 +32,5 @@ with clypso_chat.Hub() as hub:
                 mixer.music.play()
                 while mixer.music.get_busy():
                     time.sleep(0.5)
-                pygame.mixer.music.unload()
+                mixer.music.unload()
                 os.remove("generated.mp3")
