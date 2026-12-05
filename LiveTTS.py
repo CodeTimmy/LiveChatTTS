@@ -1,15 +1,8 @@
 import time
 import clypso_chat
-from pocket_tts import TTSModel
-import sounddevice
-import numpy
-
-print("Loading TTS model...")
-
-tts_model = TTSModel.load_model()
-voice_state = tts_model.get_state_for_audio_prompt("alba")
-
-print("Loaded TTS model\n")
+from gtts import gTTS
+from playsound import playsound
+import os
 
 streams = []
 
@@ -33,8 +26,6 @@ with clypso_chat.Hub() as hub:
         for s in streams:
             for author, text, ts in hub.drain(s):
                 print(f"{author} says {text}")
-                
-                audio_tensor = tts_model.generate_audio(voice_state, f"{author} says {text}")
-                audio_numpy = audio_tensor.numpy()
-                sounddevice.play(audio_numpy, samplerate=tts_model.sample_rate)
-                sounddevice.wait()
+                gTTS(text=f"{author} says {text}", lang="en").save("generated.mp3")
+                playsound("generated.mp3")
+                os.remove("generated.mp3")
