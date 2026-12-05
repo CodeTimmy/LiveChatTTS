@@ -25,7 +25,7 @@ with clypso_chat.Hub() as hub:
         if not p.startswith("#"):
             streams.append(hub.join(p))
     print("Read channels.txt:")
-    print(streams + "\n")
+    print(streams, "\n")
 
     print("Starting Loop\n")
     while True:
