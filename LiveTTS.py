@@ -37,7 +37,7 @@ with clypso_chat.Hub() as hub:
         # yt stream: "youtube:@LofiGirl"
     for p in lines:
         if not p.startswith("#"):
-            if ":" in line:
+            if ":" in p:
                 streams.append(hub.join(p))
     print("Read channels.txt:")
     print(streams, "\n")
