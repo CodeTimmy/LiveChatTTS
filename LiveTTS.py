@@ -52,7 +52,7 @@ with clypso_chat.Hub() as hub:
         for s in streams:
             for author, text, ts in hub.drain(s):
                 print(f"{author} says {text}")
-                gTTS(text=f"{author} says {text}", lang=f"{config.get("lang", "en")}").save("generated.mp3")
+                gTTS(text=f"{author} says {text}", lang=f"{config.get('lang', 'en')}").save("generated.mp3")
                 mixer.music.load("generated.mp3")
                 mixer.music.play()
                 while mixer.music.get_busy():
