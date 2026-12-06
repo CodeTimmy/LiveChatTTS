@@ -1,0 +1,5 @@
+# This is where you configure your channels,
+# format is as following:
+# youtube:@codetimmy
+# twitch:codetimmy
+
